@@ -19,11 +19,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* ТУТ ТВОЙ ФОН */
             background: url('bg.png') no-repeat center center/cover;
             background-color: #0f0c29; 
             color: #fff;
-            /* Изменил overflow, чтобы можно было скроллить, если карточка длинная */
             overflow-y: auto; 
             position: relative;
             padding: 40px 0;
@@ -70,7 +68,7 @@
             border-radius: 24px;
             padding: 40px 30px;
             width: 90%;
-            max-width: 550px; /* Сделал чуть шире для картинок */
+            max-width: 550px;
             text-align: center;
             box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
             transition: transform 0.3s ease;
@@ -121,7 +119,6 @@
             margin: 2px 0;
         }
 
-        /* Блок с иконками технологий */
         .tech-stack {
             margin-bottom: 20px;
             padding: 15px 0;
@@ -139,7 +136,6 @@
             transform: scale(1.2);
         }
 
-        /* Стили для картинок статистики и змейки */
         .github-widgets {
             margin: 20px 0;
             display: flex;
@@ -151,12 +147,10 @@
         .github-widgets img {
             max-width: 100%;
             height: auto;
-            /* Делаем картинки чуть прозрачными, чтобы вписывались в стиль */
-            opacity: 0.9; 
+            opacity: 0.95; 
             border-radius: 10px;
         }
         
-        /* Контейнер для змейки (чтобы фон был темный) */
         .snake-container {
             background: rgba(0,0,0,0.3);
             padding: 10px;
@@ -164,7 +158,6 @@
             width: 100%;
         }
 
-        /* Кнопки */
         .links {
             display: flex;
             flex-direction: column;
@@ -222,15 +215,14 @@
             <span style="font-size: 13px; margin-top: 8px; display: block;">Создаю крутые проекты и утилиты</span>
         </div>
 
-        <!-- ТЕХНОЛОГИИ -->
         <div class="tech-stack">
             <img src="https://skillicons.dev/icons?i=rust,py,js,ts,html,css,cpp,cs,java,go,git,github,linux,unity,unreal,windows&theme=dark" alt="My Tech Stack">
         </div>
 
-        <!-- БЛОК СО СТАТИСТИКОЙ И ЗМЕЙКОЙ -->
+        <!-- ОБНОВЛЕННЫЙ БЛОК С ТВОИМ ДОМЕНОМ -->
         <div class="github-widgets">
-            <!-- Статистика (Светлая тема для контраста) -->
-            <img src="https://github-readme-stats.vercel.app/api?username=falls1r&show_icons=true&theme=default&hide_border=true&locale=ru&count_private=true" alt="GitHub Stats" style="width: 100%; max-width: 400px;">
+            <!-- Статистика с твоего личного сервера -->
+            <img src="https://github-readme-stats-lovat-phi-kqset6i0xu.vercel.app/api?username=falls1r&show_icons=true&theme=default&hide_border=true&locale=ru&count_private=true" alt="GitHub Stats" style="width: 100%; max-width: 400px;">
             
             <!-- Змейка (в темном контейнере) -->
             <div class="snake-container">
