@@ -196,6 +196,42 @@
         .links a.website { background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.3); }
         .links a.website:hover { background: rgba(167, 139, 250, 0.3); }
 
+        /* СТИЛИ ДЛЯ КНОПКИ МУЗЫКИ */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(124, 58, 237, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .music-btn:hover {
+            background: rgba(124, 58, 237, 0.8);
+            transform: scale(1.1);
+        }
+
+        .music-btn.playing {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+        }
     </style>
 </head>
 <body>
@@ -219,12 +255,9 @@
             <img src="https://skillicons.dev/icons?i=rust,py,js,ts,html,css,cpp,cs,java,go,git,github,linux,unity,unreal,windows&theme=dark" alt="My Tech Stack">
         </div>
 
-        <!-- ОБНОВЛЕННЫЙ БЛОК С ТВОИМ ДОМЕНОМ -->
         <div class="github-widgets">
-            <!-- Статистика с твоего личного сервера -->
             <img src="https://github-readme-stats-lovat-phi-kqset6i0xu.vercel.app/api?username=falls1r&show_icons=true&theme=default&hide_border=true&locale=ru&count_private=true" alt="GitHub Stats" style="width: 100%; max-width: 400px;">
             
-            <!-- Змейка (в темном контейнере) -->
             <div class="snake-container">
                 <img src="https://raw.githubusercontent.com/falls1r/falls1r/output/github-contribution-grid-snake-dark.svg" alt="Snake" style="width: 100%;">
             </div>
@@ -245,5 +278,48 @@
             </a>
         </div>
     </div>
+
+    <!-- АУДИО ПЛЕЕР -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- КНОПКА ВКЛЮЧЕНИЯ МУЗЫКИ -->
+    <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
+        🎵
+    </button>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        // Пытаемся включить музыку при первом клике в любом месте страницы
+        document.body.addEventListener('click', () => {
+            if (!isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    btn.innerHTML = '⏸️'; // Иконка паузы
+                    btn.classList.add('playing');
+                }).catch(e => console.log("Автовоспроизведение заблокировано браузером"));
+            }
+        }, { once: true }); // Сработает только один раз
+
+        // Обработка нажатия на саму кнопку
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Чтобы не срабатывал клик по body
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = '⏸️';
+                btn.classList.add('playing');
+                isPlaying = true;
+            } else {
+                music.pause();
+                btn.innerHTML = '🎵';
+                btn.classList.remove('playing');
+                isPlaying = false;
+            }
+        });
+    </script>
 </body>
 </html>
