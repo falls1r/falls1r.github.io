@@ -162,6 +162,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            margin-bottom: 20px; /* Отступ для плеера */
         }
 
         .links a {
@@ -196,41 +197,101 @@
         .links a.website { background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.3); }
         .links a.website:hover { background: rgba(167, 139, 250, 0.3); }
 
-        /* СТИЛИ ДЛЯ КНОПКИ МУЗЫКИ */
+        /* ВСТРОЕННЫЙ ПЛЕЕР */
+        .music-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .music-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: rgba(124, 58, 237, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: white;
-            font-size: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 100;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+            transition: all 0.2s ease;
         }
 
         .music-btn:hover {
-            background: rgba(124, 58, 237, 0.8);
-            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
         }
 
-        .music-btn.playing {
-            animation: pulse 1.5s infinite;
+        .music-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
         }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+        .music-btn .icon-pause { display: none; }
+        .music-btn.playing .icon-play { display: none; }
+        .music-btn.playing .icon-pause { display: block; }
+
+        .music-text {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 50%;
+        }
+
+        .volume-icon {
+            width: 16px;
+            height: 16px;
+            fill: #9ca3af;
+        }
+
+        .volume-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #a78bfa;
+            cursor: pointer;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #a78bfa;
+            cursor: pointer;
+            border: none;
         }
     </style>
 </head>
@@ -277,45 +338,61 @@
                 Мой сайт
             </a>
         </div>
+
+        <!-- ВСТРОЕННЫЙ ПЛЕЕР -->
+        <div class="music-bar">
+            <div class="music-info">
+                <button class="music-btn" id="musicBtn" title="Включить/выключить">
+                    <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <span class="music-text">Music</span>
+            </div>
+            <div class="volume-container">
+                <svg class="volume-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
     </div>
 
-    <!-- АУДИО ПЛЕЕР -->
+    <!-- АУДИО -->
     <audio id="bg-music" loop>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- КНОПКА ВКЛЮЧЕНИЯ МУЗЫКИ -->
-    <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
-        🎵
-    </button>
-
     <script>
         const music = document.getElementById('bg-music');
         const btn = document.getElementById('musicBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
         let isPlaying = false;
 
-        // Пытаемся включить музыку при первом клике в любом месте страницы
+        // Начальная громкость 50%
+        music.volume = 0.5;
+
+        // Меняем громкость
+        volumeSlider.addEventListener('input', (e) => {
+            music.volume = e.target.value;
+        });
+
+        // Включаем музыку при первом клике в любом месте страницы (обход блокировки)
         document.body.addEventListener('click', () => {
             if (!isPlaying) {
                 music.play().then(() => {
                     isPlaying = true;
-                    btn.innerHTML = '⏸️'; // Иконка паузы
                     btn.classList.add('playing');
-                }).catch(e => console.log("Автовоспроизведение заблокировано браузером"));
+                }).catch(e => console.log("Автовоспроизведение заблокировано"));
             }
-        }, { once: true }); // Сработает только один раз
+        }, { once: true });
 
-        // Обработка нажатия на саму кнопку
+        // Кнопка Play/Pause
         btn.addEventListener('click', (e) => {
-            e.stopPropagation(); // Чтобы не срабатывал клик по body
+            e.stopPropagation();
             if (music.paused) {
                 music.play();
-                btn.innerHTML = '⏸️';
                 btn.classList.add('playing');
                 isPlaying = true;
             } else {
                 music.pause();
-                btn.innerHTML = '🎵';
                 btn.classList.remove('playing');
                 isPlaying = false;
             }
